@@ -65,6 +65,13 @@
 
 - type: stack
   parent: BaseMediumStack
+  id: Coke
+  name: stack-coke
+  icon: { sprite: /Textures/Objects/Materials/ore.rsi, state: coal }
+  spawn: Coke1
+
+- type: stack
+  parent: BaseMediumStack
   id: SaltOre
   name: stack-salt
   icon: { sprite: /Textures/Objects/Materials/ore.rsi, state: salt }

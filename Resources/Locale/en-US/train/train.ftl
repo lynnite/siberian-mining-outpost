@@ -19,3 +19,10 @@ train-cooldown = The train is resupplying. It will return shortly.
 train-money-deposited = Deposited { $amount } dollars. New balance: { $balance }.
 train-money-withdrawn = Withdrew { $amount } dollars. New balance: { $balance }.
 train-money-insufficient = Not enough funds.
+
+train-catalogue-header = = Train Supply Catalogue =
+    Everything below can be ordered on a supply form. Write the item name
+    and how many you want, e.g. "steel sheet 5x". Prices are per unit.
+train-catalogue-line = { $name } - { $price } dollars
+train-catalogue-footer = Prices are charged to the outpost when the order is registered.
+    Leave the completed form aboard the train at a stop.

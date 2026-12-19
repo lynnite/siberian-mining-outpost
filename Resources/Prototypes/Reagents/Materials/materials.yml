@@ -130,6 +130,15 @@
   price: 0.1 # $10 for 1 unit
 
 - type: material
+  id: Coke
+  stackEntity: Coke1
+  name: materials-coke
+  unit: materials-unit-piece
+  icon: { sprite: Objects/Materials/ore.rsi, state: coal }
+  color: "#1a1a1a"
+  price: 0.15 # $15 for 1 unit
+
+- type: material
   id: Gunpowder
   stackEntity: MaterialGunpowder
   name: materials-gunpowder

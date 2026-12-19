@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 10/14/2026 12:41:21
-  entityCount: 37
+  entityCount: 38
 maps: []
 grids:
 - 1
@@ -53,6 +53,8 @@ entities:
     - type: ImplicitRoof
     - type: GridPathfinding
     - type: Gravity
+      enabled: true
+      inherent: true
       gravityShakeSound: !type:SoundPathSpecifier
         path: /Audio/Effects/alert.ogg
     - type: ExplosionAirtightGrid
@@ -282,6 +284,14 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: -12.5,1.5
+- proto: PaperTrainCatalogue
+  entities:
+  - uid: 38
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -13.5,1.5
 ...
 
 

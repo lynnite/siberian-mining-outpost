@@ -10,21 +10,21 @@ namespace Content.Shared.Mining.Components;
 public sealed partial class OreVeinComponent : Component
 {
     /// <summary>
-    /// How often an entity will be seeded with ore. Note: the amount of ore
-    /// that is dropped is dependent on the ore prototype. <see crefalso="OrePrototype"/>
+    /// エンティティに鉱石が仕込まれる頻度。注：ドロップする鉱石量は鉱石プロトタイプに依存する。
+    /// <see crefalso="OrePrototype"/>
     /// </summary>
     [DataField]
     public float OreChance = 0.1f;
 
     /// <summary>
-    /// The weighted random prototype used for determining what ore will be dropped.
+    /// どの鉱石がドロップするかを決めるために使う重み付きランダムプロトタイプ。
     /// </summary>
     [DataField]
     public ProtoId<WeightedRandomOrePrototype>? OreRarityPrototypeId;
 
     /// <summary>
-    /// The ore that this entity holds.
-    /// If set in the prototype, it will not be overriden.
+    /// このエンティティが保持する鉱石。
+    /// プロトタイプで設定されていれば、上書きされない。
     /// </summary>
     [DataField]
     public ProtoId<OrePrototype>? CurrentOre;

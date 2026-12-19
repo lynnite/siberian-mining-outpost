@@ -1,0 +1,37 @@
+- type: reagent
+  id: CoalTar
+  name: reagent-name-coal-tar
+  desc: reagent-desc-coal-tar
+  physicalDesc: reagent-physical-desc-viscous
+  color: "#1a1a1a"
+  boilingPoint: 573.15
+  meltingPoint: 273.15
+  footstepSound:
+    collection: FootstepSticky
+    params:
+      volume: 2
+
+- type: reagent
+  id: LightOil
+  name: reagent-name-light-oil
+  desc: reagent-desc-light-oil
+  physicalDesc: reagent-physical-desc-oily
+  color: "#c9b15c"
+  boilingPoint: 383.15
+  meltingPoint: 220.15
+  metabolisms:
+    Bloodstream:
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.5
+
+- type: reagent
+  id: AmmoniumSulfate
+  name: reagent-name-ammonium-sulfate
+  desc: reagent-desc-ammonium-sulfate
+  physicalDesc: reagent-physical-desc-powdery
+  color: "#e8e3d0"
+  boilingPoint: 508.15
+  meltingPoint: 508.15

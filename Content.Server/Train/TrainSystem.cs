@@ -4,6 +4,7 @@ using Content.Server.GameTicking;
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking.Events;
 using Content.Shared.Item;
+using Content.Shared.Construction.Components;
 using Content.Shared.Station.Systems;
 using Content.Shared.Train.Components;
 using Robust.Server.GameObjects;
@@ -27,6 +28,7 @@ public sealed partial class TrainSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private MapLoaderSystem _loader = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private MetaDataSystem _meta = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private StationSystem _station = default!;
@@ -36,6 +38,8 @@ public sealed partial class TrainSystem : EntitySystem
     private EntityQuery<PhysicsComponent> _physicsQuery;
     private EntityQuery<MapGridComponent> _gridQuery;
     private EntityQuery<ItemComponent> _itemQuery;
+
+    private readonly Dictionary<EntityUid, HashSet<EntityUid>> _attachedCargo = new();
 
     private float Speed => _cfg.GetCVar(CCVars.TrainSpeed);
     private float DepartureCooldown => _cfg.GetCVar(CCVars.TrainDepartureCooldown);
@@ -252,7 +256,7 @@ public sealed partial class TrainSystem : EntitySystem
                 if (uid == palletUid || uid == train)
                     continue;
 
-                if (!_itemQuery.HasComponent(uid))
+                if (!IsCargoCandidate(uid))
                     continue;
 
                 if (xform.ParentUid != xform.GridUid)
@@ -266,6 +270,14 @@ public sealed partial class TrainSystem : EntitySystem
         }
     }
 
+    private bool IsCargoCandidate(EntityUid uid)
+    {
+        if (_itemQuery.HasComponent(uid))
+            return true;
+
+        return HasComp<AnchorableComponent>(uid) && _physicsQuery.HasComponent(uid);
+    }
+
     public void AttachCargoToTrain(EntityUid cargo, EntityUid train, TransformComponent? xform = null)
     {
         if (!_xformQuery.Resolve(cargo, ref xform))
@@ -277,7 +289,54 @@ public sealed partial class TrainSystem : EntitySystem
         xform.GridTraversal = false;
         _transform.SetParent(cargo, xform, train);
 
+        if (!_attachedCargo.TryGetValue(train, out var set))
+        {
+            set = new HashSet<EntityUid>();
+            _attachedCargo[train] = set;
+        }
+
+        set.Add(cargo);
+
         MakeNonColliding(cargo);
+    }
+
+    private void ReleaseStrayCargo(EntityUid train, MapGridComponent grid)
+    {
+        if (!_attachedCargo.TryGetValue(train, out var set) || set.Count == 0)
+            return;
+
+        set.RemoveWhere(uid => TerminatingOrDeleted(uid));
+
+        var stale = new List<EntityUid>();
+
+        foreach (var cargo in set)
+        {
+            if (!_xformQuery.TryGetComponent(cargo, out var xform))
+            {
+                stale.Add(cargo);
+                continue;
+            }
+
+            if (xform.ParentUid != train)
+            {
+                xform.GridTraversal = true;
+                stale.Add(cargo);
+                continue;
+            }
+
+            var worldPos = _transform.GetWorldPosition(xform);
+            if (!_map.TryGetTileRef(train, grid, worldPos, out var tile) || tile.Tile.IsEmpty)
+            {
+                xform.GridTraversal = true;
+                stale.Add(cargo);
+            }
+        }
+
+        foreach (var uid in stale)
+            set.Remove(uid);
+
+        if (set.Count == 0)
+            _attachedCargo.Remove(train);
     }
 
     private bool TryFindRoute(out EntityUid start, out EntityUid end, out List<EntityUid> stops)
@@ -324,6 +383,9 @@ public sealed partial class TrainSystem : EntitySystem
                 continue;
 
             KeepCargoAboard(uid);
+
+            if (_gridQuery.TryGetComponent(uid, out var trainGrid))
+                ReleaseStrayCargo(uid, trainGrid);
 
             if (curTime < train.NextState)
                 continue;

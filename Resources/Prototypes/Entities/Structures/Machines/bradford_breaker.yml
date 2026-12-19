@@ -1,0 +1,44 @@
+- type: entity
+  parent: BaseStructure
+  id: BradfordBreaker
+  name: Bradford breaker
+  description: A hand-cranked industrial drum that tumbles raw rock and breaks away the worthless host stone to expose the coal within.
+  components:
+  - type: Anchorable
+    delay: 2
+  - type: BradfordBreaker
+    capacity: 5
+    separationRate: 1
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.BradfordBreakerVisuals.Spinning:
+        enum.BradfordBreakerVisualLayers.Base:
+          True: { state: building }
+          False: { state: icon }
+  - type: Sprite
+    sprite: Structures/Machines/ore_processor.rsi
+    layers:
+    - state: icon
+      map: ["enum.BradfordBreakerVisualLayers.Base"]
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Damageable
+    damageModifierSet: SteelMod
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

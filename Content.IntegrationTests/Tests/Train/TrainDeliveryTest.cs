@@ -6,17 +6,21 @@ using Content.Server.Train;
 using Content.Shared.CCVar;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Paper;
+using Content.Shared.Train;
 using Content.Shared.Train.Components;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Robust.Server.GameObjects;
 using Robust.Shared.Configuration;
+using Robust.Shared.ContentPack;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
 
 namespace Content.IntegrationTests.Tests.Train;
 
@@ -43,6 +47,106 @@ public sealed class TrainDeliveryTest : GameTest
             Assert.That(orderSystem.TryParseOrder("metal sheet 200x", out product, out qty), Is.True);
             Assert.That(qty, Is.EqualTo(200));
         });
+    }
+
+    [Test]
+    public async Task ParseOrderIndustrialProducts()
+    {
+        await Pair.CreateTestMap();
+
+        var orderSystem = Server.ResolveDependency<IEntitySystemManager>().GetEntitySystem<TrainOrderSystem>();
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(orderSystem.TryParseOrder("steel sheet 5x", out var product, out var qty), Is.True);
+            Assert.That(product.Id, Is.EqualTo("SheetSteel1"));
+            Assert.That(qty, Is.EqualTo(5));
+
+            Assert.That(orderSystem.TryParseOrder("coke oven 1x", out product, out qty), Is.True);
+            Assert.That(product.Id, Is.EqualTo("CokeOven"));
+            Assert.That(qty, Is.EqualTo(1));
+
+            Assert.That(orderSystem.TryParseOrder("bradford breaker 1x", out product, out qty), Is.True);
+            Assert.That(product.Id, Is.EqualTo("BradfordBreaker"));
+
+            Assert.That(orderSystem.TryParseOrder("byproduct recovery 1x", out product, out qty), Is.True);
+            Assert.That(product.Id, Is.EqualTo("CokeByproductRecovery"));
+
+            Assert.That(orderSystem.TryParseOrder("coke oven gas canister 1x", out product, out qty), Is.True);
+            Assert.That(product.Id, Is.EqualTo("CokeOvenGasCanister"));
+            Assert.That(qty, Is.EqualTo(1));
+        });
+    }
+
+    [Test]
+    public async Task CatalogueListsAllProductsAndPrices()
+    {
+        await Pair.CreateTestMap();
+
+        var catalogueSys = Server.ResolveDependency<IEntitySystemManager>().GetEntitySystem<TrainCatalogueSystem>();
+        var prototypes = Server.ResolveDependency<IPrototypeManager>();
+
+        var text = string.Empty;
+        await Server.WaitAssertion(() => text = catalogueSys.BuildCatalogueText());
+
+        var productCount = 0;
+        await Server.WaitAssertion(() =>
+        {
+            foreach (var proto in prototypes.EnumeratePrototypes<TrainOrderProductPrototype>())
+            {
+                if (!prototypes.TryIndex(proto.Product, out var entityProto))
+                    continue;
+
+                productCount++;
+                Assert.That(text, Does.Contain(entityProto.Name),
+                    $"The catalogue should list the product \"{entityProto.Name}\".");
+                Assert.That(text, Does.Contain($"{proto.Price} dollars"),
+                    $"The catalogue should list the price for \"{entityProto.Name}\".");
+            }
+        });
+
+        Assert.That(productCount, Is.GreaterThan(1), "There should be multiple orderable products.");
+    }
+
+    [Test]
+    public async Task CataloguePaperFillsOnSpawn()
+    {
+        await Pair.CreateTestMap();
+
+        var paperSystem = Server.ResolveDependency<IEntitySystemManager>().GetEntitySystem<PaperSystem>();
+        var catalogueSys = Server.ResolveDependency<IEntitySystemManager>().GetEntitySystem<TrainCatalogueSystem>();
+
+        EntityUid paper = default;
+        string content = string.Empty;
+        await Server.WaitPost(() => paper = SSpawnAtPosition("PaperTrainCatalogue", Pair.TestMap!.GridCoords));
+        await Server.WaitRunTicks(1);
+
+        await Server.WaitAssertion(() =>
+        {
+            var comp = Server.EntMan.GetComponent<PaperComponent>(paper);
+            content = comp.Content;
+        });
+
+        await Server.WaitAssertion(() =>
+            Assert.That(content, Is.EqualTo(catalogueSys.BuildCatalogueText())));
+    }
+
+    [Test]
+    public async Task TrainMapContainsCataloguePaper()
+    {
+        var file = new ResPath("/Maps/train.yml");
+        var res = Server.ResolveDependency<IResourceManager>();
+        var contains = false;
+
+        await Server.WaitAssertion(() =>
+        {
+            using var stream = res.ContentFileReadText(file);
+            var text = stream.ReadToEnd();
+            contains = text.Contains("PaperTrainCatalogue");
+        });
+
+        Assert.That(contains, Is.True,
+            "The train map should place a catalogue paper aboard the train.");
     }
 
     [Test]
@@ -361,8 +465,8 @@ public sealed class TrainDeliveryTest : GameTest
             var comp = Server.EntMan.GetComponent<MapGridComponent>(stationGrid);
             var ent = new Entity<MapGridComponent>(stationGrid, comp);
             for (var x = -20; x < 40; x++)
-            for (var y = -20; y < 20; y++)
-                mapSystem.SetTile(ent, new Vector2i(x, y), new Tile(1));
+                for (var y = -20; y < 20; y++)
+                    mapSystem.SetTile(ent, new Vector2i(x, y), new Tile(1));
 
             transform.SetWorldPosition(stationGrid, new Vector2(15, 0));
         });
