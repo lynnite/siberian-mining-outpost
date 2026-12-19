@@ -317,6 +317,50 @@
 
 - type: entity
   parent: OreBase
+  id: Coke
+  name: coke
+  suffix: Full
+  components:
+  - type: Stack
+    stackType: Coke
+  - type: Sprite
+    state: coal
+    color: "#1a1a1a"
+  - type: PhysicalComposition
+    materialComposition:
+      Coke: 100
+  - type: Item
+    heldPrefix: coal
+  - type: Tag
+    tags:
+    - Ore
+
+- type: entity
+  parent: Coke
+  id: Coke1
+  suffix: Single
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: Coke
+  id: Coke5
+  suffix: Five
+  components:
+  - type: Stack
+    count: 5
+
+- type: entity
+  parent: Coke
+  id: Coke10
+  suffix: Ten
+  components:
+  - type: Stack
+    count: 10
+
+- type: entity
+  parent: OreBase
   id: SaltOre
   name: salt
   suffix: Full

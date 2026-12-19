@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Shared.Destructible;
+using Content.Shared.Item;
 using Content.Shared.Mining.Components;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
@@ -13,6 +14,7 @@ public sealed partial class RockCompositionSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private INetManager _net = default!;
+    [Dependency] private SharedItemSystem _item = default!;
 
     private static readonly ProtoId<RockDistributionPrototype> DefaultDistribution = "SiberianRockDistribution";
 
@@ -39,6 +41,9 @@ public sealed partial class RockCompositionSystem : EntitySystem
         if (!_net.IsServer || ent.Comp.DropPrototype is not { } dropProto)
             return;
 
+        if (HasComp<BradfordBreakerComponent>(ent))
+            return;
+
         var comp = ent.Comp;
         var xform = Transform(ent);
         var coords = xform.Coordinates;
@@ -60,7 +65,11 @@ public sealed partial class RockCompositionSystem : EntitySystem
             droppedComp.RockContent = new Dictionary<ProtoId<RockCompositionPrototype>, float>(comp.RockContent);
             droppedComp.OreContent = new Dictionary<ProtoId<OrePrototype>, float>(comp.OreContent);
             droppedComp.DropPrototype = null;
+
+            droppedComp.CubicMeters = _random.NextFloat(OreVolume.MinCubicMeters, OreVolume.MaxCubicMeters);
             Dirty(dropped, droppedComp);
+
+            _item.SetSize(dropped, OreVolume.SizeForVolume(droppedComp.CubicMeters));
 
             if (veinOre is { } ore)
             {
@@ -73,6 +82,10 @@ public sealed partial class RockCompositionSystem : EntitySystem
 
     private void OnMapInit(Entity<RockCompositionComponent> ent, ref MapInitEvent args)
     {
+
+        if (HasComp<BradfordBreakerComponent>(ent))
+            return;
+
         if (ent.Comp.RockContent.Count != 0 || ent.Comp.OreContent.Count != 0)
             return;
 

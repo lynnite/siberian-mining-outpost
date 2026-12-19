@@ -1,0 +1,40 @@
+- type: entity
+  id: PaperTrainCatalogue
+  parent: Paper
+  name: train supply catalogue
+  description: A catalogue of everything that can be ordered by train, with unit prices. Use it as a reference when writing a supply order form.
+  components:
+  - type: TrainCatalogue
+  - type: Fixtures
+    fixtures: {}
+  - type: Paper
+    content: train-catalogue-header
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    layers:
+    - state: paper
+      color: "#b7c9b0"
+    - state: paper_words
+      map: ["enum.PaperVisualLayers.Writing"]
+      color: "#b7c9b0"
+      visible: false
+    - state: paper_stamp-generic
+      map: ["enum.PaperVisualLayers.Stamp"]
+      visible: false
+  - type: PaperVisuals
+    backgroundImagePath: "/Textures/Interface/Paper/paper_background_default.svg.96dpi.png"
+    contentImagePath: "/Textures/Interface/Paper/paper_content_lined.svg.96dpi.png"
+    backgroundModulate: "#b7c9b0"
+    contentImageModulate: "#b7c9b0"
+    backgroundPatchMargin: 16.0, 16.0, 16.0, 16.0
+    contentMargin: 16.0, 16.0, 16.0, 16.0
+    headerImagePath: "/Textures/Interface/Paper/paper_heading_cargo_invoice.svg.96dpi.png"
+    headerMargin: 0.0, 0.0, 0.0, 12.0
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: paper-inhand-left
+        color: "#b7c9b0"
+      right:
+      - state: paper-inhand-right
+        color: "#b7c9b0"

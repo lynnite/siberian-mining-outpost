@@ -16,5 +16,9 @@ public sealed partial class RockCompositionPrototype : IPrototype
     public float Prevalence = 1f;
 
     [DataField]
+    public float CubicMeters = 0.1f;
+
+    [DataField]
     public SpriteSpecifier Sprite = new SpriteSpecifier.Rsi(new("/Textures/Objects/Materials/ore.rsi"), "rock");
 }
+

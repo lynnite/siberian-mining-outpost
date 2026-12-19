@@ -1,0 +1,21 @@
+<controls:FancyWindow
+    xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    SetSize="360 220"
+    MinSize="360 220"
+    Title="{Loc 'fluid-pump-window-title'}">
+    <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="6">
+        <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+            <controls:SwitchButton Name="EnabledButton"/>
+            <Label Text="{Loc 'fluid-pump-enabled-label'}" Margin="6 0 0 0" VerticalAlignment="Center"/>
+        </BoxContainer>
+
+        <controls:Separator StyleClasses="LowDivider" Margin="0 4 0 4"/>
+
+        <Label Text="{Loc 'fluid-pump-throughput-label'}"/>
+        <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
+            <Slider Name="ThroughputSlider" HorizontalExpand="True" MinValue="0" MaxValue="1" Value="1"/>
+            <Label Name="ThroughputValueLabel" MinWidth="80" Margin="6 0 0 0"/>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

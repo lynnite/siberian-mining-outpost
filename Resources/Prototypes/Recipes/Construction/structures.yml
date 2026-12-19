@@ -632,6 +632,60 @@
   targetNode: entity
 
 - type: construction
+  parent: BaseStructureFullTileDirectional
+  id: FluidPipeHalf
+  graph: FluidPipe
+  targetNode: half
+
+- type: construction
+  parent: BaseStructureFullTileDirectional
+  id: FluidPipeStraight
+  graph: FluidPipe
+  targetNode: straight
+
+- type: construction
+  parent: BaseStructureFullTileDirectional
+  id: FluidPipeBend
+  graph: FluidPipe
+  targetNode: bend
+
+- type: construction
+  parent: BaseStructureFullTileDirectional
+  id: FluidPipeTJunction
+  graph: FluidPipe
+  targetNode: tjunction
+
+- type: construction
+  parent: BaseStructureFullTileDirectional
+  id: FluidPipeFourway
+  graph: FluidPipe
+  targetNode: fourway
+
+- type: construction
+  parent: BaseStructureFullTileDirectional
+  id: FluidPump
+  graph: FluidPump
+  targetNode: fluidPump
+
+- type: construction
+  parent: BaseStructureFullTileDirectional
+  id: FluidValve
+  graph: FluidValve
+  targetNode: fluidValve
+
+- type: construction
+  parent: BaseStructureFullTileDirectional
+  id: FluidValveSignal
+  graph: FluidValve
+  targetNode: fluidValveSignal
+
+- type: construction
+  parent: BaseStructureFullTile
+  id: MiningWaterTank
+  graph: MiningWaterTank
+  targetNode: waterTank
+
+- type: construction
   parent: BaseStructureFullTile
   id: FungalSoil
   graph: Soil

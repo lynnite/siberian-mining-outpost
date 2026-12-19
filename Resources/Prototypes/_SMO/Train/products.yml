@@ -9,3 +9,45 @@
   - metal sheet
   - metal sheets
   price: 5
+
+- type: trainOrderProduct
+  id: TrainProductCokeOven
+  product: CokeOven
+  keywords:
+  - coke oven
+  - coke stove
+  - oven
+  price: 120
+
+- type: trainOrderProduct
+  id: TrainProductBradfordBreaker
+  product: BradfordBreaker
+  keywords:
+  - bradford breaker
+  - bradford
+  - breaker
+  - rock breaker
+  - crusher
+  price: 80
+
+- type: trainOrderProduct
+  id: TrainProductCokeByproduct
+  product: CokeByproductRecovery
+  keywords:
+  - byproduct
+  - by-product
+  - byproduct recovery
+  - recovery unit
+  - recovery
+  price: 90
+
+- type: trainOrderProduct
+  id: TrainProductCogCanister
+  product: CokeOvenGasCanister
+  keywords:
+  - cog
+  - coke oven gas
+  - coke oven gas canister
+  - gas canister
+  - plasma canister
+  price: 25

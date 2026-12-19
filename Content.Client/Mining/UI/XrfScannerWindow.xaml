@@ -14,6 +14,9 @@
                Margin="0 6 0 0"/>
 
             <BoxContainer Name="ContentContainer" Orientation="Vertical">
+                <Label Name="VolumeLabel"
+                       StyleClasses="LabelSubText"
+                       Margin="0 4 0 2"/>
                 <BoxContainer Name="RockContainer" Orientation="Vertical"/>
 
                 <controls:Separator Name="OreSeparator" StyleClasses="LowDivider" Margin="0 6 0 0"/>

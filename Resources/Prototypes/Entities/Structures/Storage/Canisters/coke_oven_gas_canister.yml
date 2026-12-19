@@ -1,0 +1,37 @@
+- type: entity
+  parent: GasCanister
+  id: CokeOvenGasCanister
+  name: coke-oven gas canister
+  description: A canister of hot raw coke-oven gas. Wrench it onto a coke oven's inlet to preheat and ignite the coke bed, or feed it to a by-product recovery unit.
+  components:
+  - type: Sprite
+    layers:
+    - state: orange
+    - state: paper
+      visible: false
+      map: [ "enum.PaperLabelVisuals.Layer" ]
+    - state: integrity-unshaded-0
+      map: [ "enum.MaxPressureVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+      visible: false
+    - state: mask-orange
+      map: [ "enum.MaxPressureVisualLayers.Base" ]
+      visible: false
+  - type: MaxPressureVisuals
+    integrityMask: mask-orange
+  - type: GasCanister
+    air:
+      volume: 1500
+      moles:
+        Plasma: 440
+        Nitrogen: 25
+        CarbonDioxide: 10
+        Oxygen: 5
+        WaterVapor: 10
+        Ammonia: 10
+      temperature: 900
+  - type: StaticPrice
+    price: 250
+  - type: GuideHelp
+    guides:
+    - GasCanisters

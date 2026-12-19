@@ -17,14 +17,18 @@ public sealed class XrfScannerBoundUserInterfaceState : BoundUserInterfaceState
 
     public readonly List<XrfEntry> OreEntries;
 
+    public readonly float CubicMeters;
+
     public XrfScannerBoundUserInterfaceState(
         NetEntity target,
         List<XrfEntry> rockEntries,
-        List<XrfEntry> oreEntries)
+        List<XrfEntry> oreEntries,
+        float cubicMeters)
     {
         Target = target;
         RockEntries = rockEntries;
         OreEntries = oreEntries;
+        CubicMeters = cubicMeters;
     }
 }
 

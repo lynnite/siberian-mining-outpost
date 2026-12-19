@@ -23,5 +23,8 @@ public sealed partial class OrePrototype : IPrototype
     public int MaxOreYield = 1;
 
     [DataField]
+    public float CubicMeters = 0.1f;
+
+    [DataField]
     public SpriteSpecifier? OreSprite;
 }

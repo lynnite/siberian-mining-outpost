@@ -1,0 +1,212 @@
+- type: constructionGraph
+  id: FluidPipe
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: half
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 2
+    - to: straight
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 2
+    - to: bend
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 2
+    - to: tjunction
+      steps:
+      - material: Steel
+        amount: 3
+        doAfter: 2
+    - to: fourway
+      steps:
+      - material: Steel
+        amount: 3
+        doAfter: 2
+
+  - node: half
+    entity: FluidPipeHalf
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:DeleteEntity
+      steps:
+      - tool: Prying
+        doAfter: 2
+
+  - node: straight
+    entity: FluidPipeStraight
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:DeleteEntity
+      steps:
+      - tool: Prying
+        doAfter: 2
+
+  - node: bend
+    entity: FluidPipeBend
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:DeleteEntity
+      steps:
+      - tool: Prying
+        doAfter: 2
+
+  - node: tjunction
+    entity: FluidPipeTJunction
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 3
+      - !type:DeleteEntity
+      steps:
+      - tool: Prying
+        doAfter: 2
+
+  - node: fourway
+    entity: FluidPipeFourway
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 3
+      - !type:DeleteEntity
+      steps:
+      - tool: Prying
+        doAfter: 2
+
+- type: constructionGraph
+  id: FluidPump
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: fluidPump
+      steps:
+      - material: Steel
+        amount: 4
+        doAfter: 3
+      - material: Cable
+        amount: 2
+        doAfter: 1
+  - node: fluidPump
+    entity: FluidPump
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 4
+      - !type:SpawnPrototype
+        prototype: CableApcStack1
+        amount: 2
+      - !type:DeleteEntity
+      steps:
+      - tool: Prying
+        doAfter: 3
+
+- type: constructionGraph
+  id: MiningWaterTank
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: waterTank
+      steps:
+      - material: Steel
+        amount: 15
+        doAfter: 5
+      - material: Glass
+        amount: 5
+        doAfter: 2
+  - node: waterTank
+    entity: MiningWaterTank
+    actions:
+    - !type:SetAnchor
+      value: true
+    - !type:SnapToGrid
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 15
+      - !type:SpawnPrototype
+        prototype: SheetGlass1
+        amount: 5
+      - !type:DeleteEntity
+      steps:
+      - tool: Prying
+        doAfter: 5
+
+- type: constructionGraph
+  id: FluidValve
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: fluidValve
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 2
+  - node: fluidValve
+    entity: FluidValve
+    edges:
+    - to: fluidValveSignal
+      steps:
+      - material: Cable
+        amount: 1
+        doAfter: 1
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:DeleteEntity
+      steps:
+      - tool: Prying
+        doAfter: 2
+  - node: fluidValveSignal
+    entity: FluidValveSignal
+    edges:
+    - to: fluidValve
+      completed:
+      - !type:SpawnPrototype
+        prototype: CableApcStack1
+        amount: 1
+      steps:
+      - tool: Screwing
+        doAfter: 1
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:SpawnPrototype
+        prototype: CableApcStack1
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Prying
+        doAfter: 2

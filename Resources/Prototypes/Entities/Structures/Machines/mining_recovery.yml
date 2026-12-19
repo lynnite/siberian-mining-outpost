@@ -1,0 +1,151 @@
+- type: entity
+  abstract: true
+  id: MiningTankBase
+  parent: BaseMachine
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/tanks.rsi
+    layers:
+    - sprite: Structures/Piping/Atmospherics/pipe.rsi
+      state: pipeConnector
+      map: ["enum.PipeVisualLayers.Pipe"]
+      visible: false
+  - type: Appearance
+  - type: FluidPipe
+  - type: Anchorable
+  - type: Transform
+    anchored: true
+
+- type: entity
+  id: MiningWaterTank
+  parent: MiningTankBase
+  name: industrial water tank
+  description: A large industrial water tank. Stores 20000 units of water and can be plumbed into a fluid pipe network to supply machines such as the coke oven.
+  suffix: Full
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/tanks.rsi
+    layers:
+    - sprite: Structures/Piping/Atmospherics/pipe.rsi
+      state: pipeConnector
+      map: ["enum.PipeVisualLayers.Pipe"]
+      visible: false
+    - state: watertank-2
+    - state: watertank-2-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: SolutionContainerVisuals
+    maxFillLevels: 5
+    fillBaseName: watertank-2-
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 20000
+      reagents:
+      - ReagentId: Water
+        Quantity: 20000
+  - type: ExaminableSolution
+    solution: tank
+  - type: FluidPort
+    solution: tank
+    allowedReagents: [ Water ]
+    canSupply: true
+    canDemand: false
+    supplyRate: 2000
+  - type: Construction
+    graph: MiningWaterTank
+    node: waterTank
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  id: MiningWaterTankEmpty
+  parent: MiningTankBase
+  name: empty industrial tank
+  description: A large industrial storage tank. Accepts and stores liquid solution pumped in through a fluid pipe network, such as the byproducts of the by-product recovery unit.
+  suffix: Empty
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/tanks.rsi
+    layers:
+    - sprite: Structures/Piping/Atmospherics/pipe.rsi
+      state: pipeConnector
+      map: ["enum.PipeVisualLayers.Pipe"]
+      visible: false
+    - state: watertank-2
+    - state: watertank-2-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: SolutionContainerVisuals
+    maxFillLevels: 5
+    fillBaseName: watertank-2-
+  - type: Solution
+    id: tank
+    solution:
+      maxVol: 20000
+  - type: ExaminableSolution
+    solution: tank
+  - type: FluidPort
+    solution: tank
+    allowedReagents: []
+    canSupply: true
+    canDemand: true
+    supplyRate: 2000
+    demandRate: 2000
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: BaseMachine
+  id: CokeByproductRecovery
+  name: by-product recovery unit
+  description: Captures raw coke-oven gas from a connected coke oven and separates it into coal tar, ammonium sulfate, sulfur and light oils. The cleaned fuel gas is returned to the pipe.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/gasrecycler.rsi
+    layers:
+    - state: unlit
+      map: ["enum.CokeOvenVisualLayers.Base"]
+    - state: running
+      map: ["enum.CokeOvenVisualLayers.Burning"]
+      visible: false
+  - type: Appearance
+  - type: PipeAppearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CokeOvenVisuals.Heat:
+        enum.CokeOvenVisualLayers.Base:
+          True: { visible: false }
+          False: { visible: true }
+        enum.CokeOvenVisualLayers.Burning:
+          True: { visible: true }
+          False: { visible: false }
+  - type: CokeByproduct
+    inletNode: byproduct_inlet
+    outletNode: byproduct_outlet
+  - type: AtmosDevice
+  - type: NodeContainer
+    nodes:
+      byproduct_inlet:
+        !type:PipeNode
+        nodeGroupID: Pipe
+        pipeDirection: South
+      byproduct_outlet:
+        !type:PipeNode
+        nodeGroupID: Pipe
+        pipeDirection: North
+  - type: Solution
+    id: byproduct_products
+    solution:
+      maxVol: 2000
+  - type: ExaminableSolution
+    solution: byproduct_products
+  - type: Anchorable
+  - type: Transform
+    anchored: true
+  - type: StaticPrice
+    price: 1500

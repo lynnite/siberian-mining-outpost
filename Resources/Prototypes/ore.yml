@@ -4,18 +4,21 @@
 # High yields
 - type: ore
   id: OreSteel
+  cubicMeters: 0.4
   oreSprite:
     sprite: Objects/Materials/ore.rsi
     state: iron
 
 - type: ore
   id: OreSpaceQuartz
+  cubicMeters: 0.35
   oreSprite:
     sprite: Objects/Materials/ore.rsi
     state: spacequartz
 
 - type: ore
   id: OreCoal
+  cubicMeters: 0.5
   oreSprite:
     sprite: Objects/Materials/ore.rsi
     state: coal
@@ -23,18 +26,21 @@
 # Medium yields
 - type: ore
   id: OreGold
+  cubicMeters: 0.18
   oreSprite:
     sprite: Objects/Materials/ore.rsi
     state: gold
 
 - type: ore
   id: OreSilver
+  cubicMeters: 0.15
   oreSprite:
     sprite: Objects/Materials/ore.rsi
     state: silver
 
 - type: ore
   id: OreSalt
+  cubicMeters: 0.2
   oreSprite:
     sprite: Objects/Materials/ore.rsi
     state: salt
@@ -42,24 +48,28 @@
 # Low yields
 - type: ore
   id: OrePlasma
+  cubicMeters: 0.1
   oreSprite:
     sprite: Objects/Materials/ore.rsi
     state: plasma
 
 - type: ore
   id: OreUranium
+  cubicMeters: 0.08
   oreSprite:
     sprite: Objects/Materials/ore.rsi
     state: uranium
 
 - type: ore
   id: OreBananium
+  cubicMeters: 0.05
   oreSprite:
     sprite: Objects/Materials/ore.rsi
     state: bananium
 
 - type: ore
   id: OreDiamond
+  cubicMeters: 0.0247
   oreSprite:
     sprite: Objects/Materials/ore.rsi
     state: diamond
@@ -115,3 +125,4 @@
     OreSilverCrab: 3
     OreCoalCrab: 5
     OreGoldCrab: 2
+

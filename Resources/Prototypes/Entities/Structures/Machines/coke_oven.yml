@@ -1,0 +1,82 @@
+- type: entity
+  parent: BaseMachine
+  id: CokeOven
+  name: coke oven
+  description: A sealed industrial oven that bakes coal into coke and quenches it in an integrated chamber, venting steam through a pipe. Preheat the inlet with a hot gas source (e.g. a canister of coke-oven gas) to ignite the coke bed, then leave it running before the air intake is cut.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/gasrecycler.rsi
+    layers:
+    - state: unlit
+      map: ["enum.CokeOvenVisualLayers.Base"]
+    - state: running
+      map: ["enum.CokeOvenVisualLayers.Burning"]
+      visible: false
+  - type: Appearance
+  - type: PipeAppearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CokeOvenVisuals.Heat:
+        enum.CokeOvenVisualLayers.Base:
+          True: { visible: false }
+          False: { visible: true }
+        enum.CokeOvenVisualLayers.Burning:
+          True: { visible: true }
+          False: { visible: false }
+  - type: CokeOven
+  - type: AtmosDevice
+  - type: NodeContainer
+    nodes:
+      oven_inlet:
+        !type:PipeNode
+        nodeGroupID: Pipe
+        pipeDirection: North
+      oven_vent:
+        !type:PipeNode
+        nodeGroupID: Pipe
+        pipeDirection: South
+  # Fluid (water) port draws from a connected water tank via fluid pipes.
+  - type: FluidPort
+    solution: oven_water
+    allowedReagents: [ Water ]
+    canSupply: false
+    canDemand: true
+    demandRate: 250
+  # Small buffer that the fluid network fills; the oven draws from it to quench.
+  - type: Solution
+    id: oven_water
+    solution:
+      maxVol: 5000
+  - type: FluidPipe
+  - type: ActivatableUI
+    key: enum.CokeOvenUiKey.Key
+  - type: ActivatableUIRequiresAnchor
+  - type: UserInterface
+    interfaces:
+      enum.CokeOvenUiKey.Key:
+        type: CokeOvenBoundUserInterface
+  - type: Transform
+    noRot: false
+  - type: Damageable
+    damageModifierSet: SteelMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+      - !type:SpawnEntitiesBehavior
+        offset: 0
+        spawn:
+          SheetSteel1:
+            min: 4
+            max: 6
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+

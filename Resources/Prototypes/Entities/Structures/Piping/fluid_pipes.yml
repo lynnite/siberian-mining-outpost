@@ -1,0 +1,210 @@
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: FluidPipeBase
+  name: fluid pipe
+  description: A pipe for carrying liquid solution between machines.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Visibility
+    layer: 1
+  - type: Transform
+    anchored: true
+  - type: Anchorable
+  - type: Rotatable
+    increment: 90
+  - type: Sprite
+    sprite: Structures/Piping/Atmospherics/pipe.rsi
+    drawdepth: ThinPipe
+    visible: true
+    layers:
+    - state: pipeStraight
+      map: ["enum.PipeVisualLayers.Pipe"]
+  - type: Appearance
+  - type: FluidPipe
+  - type: Physics
+    canCollide: false
+    bodyType: static
+  - type: StaticPrice
+    price: 20
+
+- type: entity
+  parent: FluidPipeBase
+  id: FluidPipeHalf
+  suffix: Half
+  components:
+  - type: Sprite
+    sprite: Structures/Piping/Atmospherics/pipe.rsi
+    drawdepth: ThinPipe
+    layers:
+    - state: pipeHalf
+      map: ["enum.PipeVisualLayers.Pipe"]
+  - type: Construction
+    graph: FluidPipe
+    node: half
+
+- type: entity
+  parent: FluidPipeBase
+  id: FluidPipeStraight
+  suffix: Straight
+  components:
+  - type: Sprite
+    sprite: Structures/Piping/Atmospherics/pipe.rsi
+    drawdepth: ThinPipe
+    layers:
+    - state: pipeStraight
+      map: ["enum.PipeVisualLayers.Pipe"]
+  - type: Construction
+    graph: FluidPipe
+    node: straight
+
+- type: entity
+  parent: FluidPipeBase
+  id: FluidPipeBend
+  suffix: Bend
+  components:
+  - type: Sprite
+    sprite: Structures/Piping/Atmospherics/pipe.rsi
+    drawdepth: ThinPipe
+    layers:
+    - state: pipeBend
+      map: ["enum.PipeVisualLayers.Pipe"]
+  - type: Construction
+    graph: FluidPipe
+    node: bend
+
+- type: entity
+  parent: FluidPipeBase
+  id: FluidPipeTJunction
+  suffix: TJunction
+  components:
+  - type: Sprite
+    sprite: Structures/Piping/Atmospherics/pipe.rsi
+    drawdepth: ThinPipe
+    layers:
+    - state: pipeTJunction
+      map: ["enum.PipeVisualLayers.Pipe"]
+  - type: Construction
+    graph: FluidPipe
+    node: tjunction
+
+- type: entity
+  parent: FluidPipeBase
+  id: FluidPipeFourway
+  suffix: Fourway
+  components:
+  - type: Sprite
+    sprite: Structures/Piping/Atmospherics/pipe.rsi
+    drawdepth: ThinPipe
+    layers:
+    - state: pipeFourway
+      map: ["enum.PipeVisualLayers.Pipe"]
+  - type: Construction
+    graph: FluidPipe
+    node: fourway
+
+- type: entity
+  parent: FluidPipeStraight
+  id: FluidPump
+  name: fluid pump
+  description: Increases the rate at which liquid solution travels through a connected fluid pipe network. Use to adjust the pumping throughput.
+  components:
+  - type: Sprite
+    sprite: Structures/Piping/Atmospherics/pump.rsi
+    drawdepth: ThinPipe
+    layers:
+    - state: pumpVolume
+      map: ["enum.PipeVisualLayers.Pipe"]
+    - state: pumpVolumeOn
+      map: ["enum.FluidPumpVisuals.Running"]
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.FluidPumpVisuals.Running:
+        enum.FluidPumpVisuals.Running:
+          True: { visible: true }
+          False: { visible: false }
+  - type: FluidPump
+    maxThroughput: 2000
+  - type: ActivatableUI
+    key: enum.FluidPumpUiKey.Key
+  - type: ActivatableUIRequiresAnchor
+  - type: UserInterface
+    interfaces:
+      enum.FluidPumpUiKey.Key:
+        type: FluidPumpBoundUserInterface
+  - type: Construction
+    graph: FluidPump
+    node: fluidPump
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: FluidPipeStraight
+  id: FluidValve
+  name: manual fluid valve
+  description: A fluid pipe with a valve that can be used to disable the flow of solution through it.
+  components:
+  - type: Sprite
+    sprite: Structures/Piping/Atmospherics/pump.rsi
+    drawdepth: ThinPipe
+    layers:
+    - sprite: Structures/Piping/Atmospherics/pipe.rsi
+      state: pipeStraight
+      map: ["enum.PipeVisualLayers.Pipe"]
+    - state: pumpManualValve
+      map: ["enabled"]
+  - type: GenericVisualizer
+    visuals:
+      enum.FilterVisuals.Enabled:
+        enabled:
+          True: { state: pumpManualValveOn }
+          False: { state: pumpManualValve }
+  - type: FluidPipe
+    connectionMask: North, South
+  - type: FluidValve
+  - type: Construction
+    graph: FluidValve
+    node: fluidValve
+  - type: StaticPrice
+    price: 80
+
+- type: entity
+  parent: FluidValve
+  id: FluidValveSignal
+  name: signal fluid valve
+  description: A fluid pipe with a valve that can be opened and closed with signals.
+  components:
+  - type: Sprite
+    sprite: Structures/Piping/Atmospherics/pump.rsi
+    drawdepth: ThinPipe
+    layers:
+    - sprite: Structures/Piping/Atmospherics/pipe.rsi
+      state: pipeStraight
+      map: ["enum.PipeVisualLayers.Pipe"]
+    - state: pumpSignalValve
+      map: ["enabled"]
+  - type: GenericVisualizer
+    visuals:
+      enum.FilterVisuals.Enabled:
+        enabled:
+          True: { state: pumpSignalValveOn }
+          False: { state: pumpSignalValve }
+  - type: SignalControlledFluidValve
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+    receiveFrequencyId: BasicDevice
+  - type: WirelessNetworkConnection
+    range: 200
+  - type: DeviceLinkSink
+    ports:
+    - Open
+    - Close
+    - Toggle
+  - type: Construction
+    graph: FluidValve
+    node: fluidValveSignal
+  - type: StaticPrice
+    price: 120

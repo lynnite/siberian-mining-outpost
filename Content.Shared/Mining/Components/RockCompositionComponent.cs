@@ -12,6 +12,9 @@ public sealed partial class RockCompositionComponent : Component
     [DataField, AutoNetworkedField]
     public Dictionary<ProtoId<OrePrototype>, float> OreContent = new();
 
+    [DataField, AutoNetworkedField]
+    public float CubicMeters;
+
     [DataField]
     public EntProtoId? DropPrototype = "UnidentifiedRock";
 

@@ -1,0 +1,29 @@
+- type: entity
+  parent: BaseItem
+  id: FluidAnalyzer
+  name: fluid analyzer
+  description: A hand-held scanner which reports the ports, throughput and tank contents of a connected fluid pipe network. Use it on a fluid pipe, pump, tank or machine water inlet.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Atmos/gasanalyzer.rsi
+    layers:
+    - state: icon
+      map: ["analyzer"]
+      color: "#7fd0f0"
+  - type: FluidAnalyzer
+  - type: ActivatableUI
+    inHandsOnly: true
+    singleUser: true
+    requireActiveHand: false
+    key: enum.FluidAnalyzerUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.FluidAnalyzerUiKey.Key:
+        type: FluidAnalyzerBoundUserInterface
+  - type: Appearance
+  - type: StaticPrice
+    price: 90
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 400
+      Glass: 100

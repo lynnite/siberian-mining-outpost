@@ -123,6 +123,7 @@ stack-space-quartz = space quartz
 stack-uranium-ore = uranium ore
 stack-bananium-ore = bananium ore
 stack-coal = coal
+stack-coke = coke
 stack-salt = salt
 stack-inflatable-wall = inflatable wall
 stack-inflatable-door = inflatable door

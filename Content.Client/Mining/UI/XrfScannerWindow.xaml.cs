@@ -31,6 +31,16 @@ public sealed partial class XrfScannerWindow : FancyWindow
         if (!hasData)
             return;
 
+        if (state.CubicMeters > 0f)
+        {
+            VolumeLabel.Visible = true;
+            VolumeLabel.Text = Loc.GetString("xrf-scanner-window-volume", ("volume", $"{state.CubicMeters:0.###}"));
+        }
+        else
+        {
+            VolumeLabel.Visible = false;
+        }
+
         RockContainer.RemoveAllChildren();
         foreach (var entry in state.RockEntries)
             RockContainer.AddChild(CreateEntryRow(entry));

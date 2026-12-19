@@ -98,7 +98,7 @@ public sealed partial class XrfScannerSystem : EntitySystem
             ores.Add(new XrfEntry(name, pct, path, statename));
         }
 
-        return new XrfScannerBoundUserInterfaceState(GetNetEntity(target), rocks, ores);
+        return new XrfScannerBoundUserInterfaceState(GetNetEntity(target), rocks, ores, comp.CubicMeters);
     }
 
     private static (string Path, string State) ResolveSprite(SpriteSpecifier sprite)
